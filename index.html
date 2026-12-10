@@ -1,174 +1,413 @@
+
 <!DOCTYPE html>
-  
 <html>
 
-  <head>
-   <img src="WebBanner.png" alt="Banner" width="900" height="300"> 
-      <h1><b>ENG0018 Computer Laboratory 2026/27</b><h1> 
-      <h2>Student URN: 6979488</h2>
-  <hr> 
-  <h2 style="font-family:calibri:"><b>Conference paper: Bridge Deck Repairs</b></h2>
-  <hr>   
-  </head>
+<head>
+    <title>ENG0018 Conference Project</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet"href="https://www.w3schools.com/w3css/4/w3.css">
-<style>
-  table {
-    font-family: arial, sans-serif;
-    border-collapse: collapse;
-    width: 30%;
-  }
-  td,th {
-    border: 1px solid #dddddd;
-    tex-align: left;
-    padding: 8px;
-  }
-  tr:nth-child(even) {
-    background-color:#dddddd;
-  }
-  p.ex1 {
-    margin-left: 250px ;
-  }
-  .mySlides {display:none}
-    
-</style>
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
-<body style ="background-color:#FFFFFF;margin-left;50px;">
-
-  <table>
-    <tr>
-      <th><h3>Table of contents</h3></th>
-    </tr>
-    <tr>
-      <td><a href="#Abstract">Abstract</td>
-    </tr>
-    <tr>
-      <td><a href="#Introduction">Introduction</td>
-    </tr>
-    <tr>
-      <td><a href="#References">References</td>
-    </tr>
-  </table>
-
-<h3 id="Abstract">Abstract</h3>
-  <p class ="ex1">
-    <pre>
-    Abstract
-    </pre>
-</p>
-
-<h3 id="Introduction">Introduction</h3>
-  <p>
-    <pre>
-      Active Learning (Angluin, 1988, Cohn et al., 1994) is a paradigm where a concept is learnt by an
-intelligent machine through the interaction of an oracle with the machine system, over a sequence of
-learning epochs. A distinctive component in an active system is the querying strategy, used to sample
-candidate training instances from a pool and evaluate them for informativeness, i.e., their potential
-to improve the classification model. Various strategies have been proposed including; Query by
-Committee (Seung et al., 1992), Monte Carlo estimation (Roy and McCallum, 2001), uncertainty
-sampling (Lewis and Gale, 1994) and version space reduction (margin sampling) (Tong and Koller,
-2001). Irrespective of how the most informative pattern instances are chosen at each epoch they are
-presented for labeling, to a machine (database) or human oracle that has knowledge of the class
-labels. After adding the newly labeled instances to the current training set, a revised model is
-subsequently induced. A goal of this process is to achieve an efficient, incremental advancement of
-learning at each epoch. The process is continued until some stopping criterion has been met, such as
-reaching a stage where information from the selected instances is contrary to the model, causing the
-classifier confidence to drop, as in Vlachos (2008).
-    </pre>
-  </p>
-
-  <h3 id="Analysis and discussion">Analysis and discussion</h3>
-  <p>
-    Bridge deck repair durability is the subject of much recent research such as in <a href=”https://www.icevirtuallibrary.com/doi/full/10.1680/jbren.21.00034”>Toshihiko et al
-(2023).</a>
-  </p>
-
-  <h3 id="References">References</h3>
-  <p>
-    <pre>
-      References.
-    </pre>
-  </p>
-<!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- Last commit time display -->
-<div id="last-updated">Loading last update time...</div>
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modified Time
-</button>
-<script>
-    async function getLastUpdatedTime() {
-        const username = 'sp02847';
-        const repo = 'FY6979488';
-       
-        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-        try {
-            const response = await fetch(url, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/vnd.github.v3+json',
-                }
-            });
-            if (!response.ok) {
-                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
-            }
-            const commits = await response.json();
-            if (commits && commits.length > 0) {
-                const lastCommitDate = new Date(commits[0].commit.committer.date);
-               
-                // Displaying the time on load
-                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-            } else {
-                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-            }
-        } catch (error) {
-            console.error('Error fetching the last updated time:', error);
-            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+    <style>
+        table {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 30%;
         }
-    }
-    // Function to verify the last update time by re-fetching it from the API
-    async function verifyLastUpdatedTime() {
-        document.getElementById('last-updated').innerText = 'Verifying...';
-        await getLastUpdatedTime();
-        alert("Last modified time has been successfully verified from GitHub API.");
-    }
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
-</script>
+
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+
+        p.ex1 {
+            margin-left: 250px;
+        }
+
+        .mySlides {
+            display: none;
+        }
+    </style>
+</head>
+
+<body style="background-color:#FFFFFF; margin-left:50px; margin-right:50px;">
+
+    <img src="WebBanner.png" alt="Banner" width="900" height="300">
+
+    <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
+
+    <h2>Student URN: 6979488</h2>
+
+    <hr>
+
+    <h2 style="font-family:calibri;">
+        <b>Conference paper: How Reusable Rocket Technology Reduces the Cost of Spaceflight</b>
+    </h2>
+
+    <hr>
+
+    <!-- Table of contents -->
+
+    <table>
+        <tr>
+            <th><h3>Table of contents</h3></th>
+        </tr>
+
+        <tr>
+            <td><a href="#Abstract">Abstract</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Introduction">Introduction</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Technology">How Reusable Rockets Work</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Falcon9">Falcon 9 Case Study</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#EconomicBenefits">Economic Benefits</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Challenges">Engineering Challenges</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Conclusion">Conclusion</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#References">References</a></td>
+        </tr>
+
+        <tr>
+            <td><a href="#Presentation">Presentation</a></td>
+        </tr>
+    </table>
 
 
- <!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Word count function ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-<!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
-<hr>
-<script>
-  // Function to calculate and display word count for a specified section
-  function displayWordCount(sectionId, outputId) {
-    // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
-    // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
-    // Count the words
-    const wordCount = wordArray.length;
-    // Return the word count for summing purposes
-    return wordCount;
-  }
-  // Function to calculate and display total word count from selected sections
-  function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction");
-    const AnalysisCount = displayWordCount("Analysis and discussion");
-    // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
-    // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-  }
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
-</script>
-</html>   
+    <!-- Abstract -->
+
+    <h3 id="Abstract">Abstract</h3>
+
+    <p>
+        This article examines how reusable rocket technology can reduce the cost of modern spaceflight, using SpaceX's Falcon 9 as a case study. It explores the core engineering principles behind rocket recovery and the economic benefits of reusing components. However, challenges such as high temperatures during re-entry, maintenance requirements and reduced payload capacity are also considered. Overall, the economic benefits of reusable rockets depend on launch frequency, maintenance costs and reliability.
+    </p>
+
+
+    <!-- Introduction -->
+
+    <div id="Introduction_InText">
+
+        <h3 id="Introduction">Introduction</h3>
+
+        <p>
+            One of the biggest challenges in the space exploration industry is the high cost of launching rockets into space. Traditional expendable rockets are designed for single use, meaning that new launch vehicles are required and manufactured for subsequent missions <a href="#Kang2025">(Kang et al., 2025)</a>. However, recent advancements in aerospace engineering have enabled rocket components to be recovered and reused, potentially reducing the cost of spaceflight. A prime example of this is SpaceX's Falcon 9, which is designed to recover and reuse its first stage <a href="#SpaceXFalcon9">(SpaceX, n.d.-a)</a>. This article will examine the engineering principles behind reusable rockets and explore the economic benefits and technical challenges associated with their development.
+        </p>
+
+    </div>
+
+
+    <!-- How Reusable Rockets Work -->
+
+    <div id="Technology_InText">
+
+        <h3 id="Technology">How Reusable Rockets Work</h3>
+
+        <p>
+            Unlike traditional expendable rockets, reusable rockets contain extra engineering systems that allow components of the rocket to return safely to Earth. The Falcon 9 consists of two stages, with the first stage containing nine Merlin engines that generate the thrust required to lift the rocket off the ground and propel it towards space. Once the two stages separate, the second stage continues towards orbit while the first stage starts to return to Earth. During its descent, four grid fins control the direction and orientation of the booster by changing the airflow around it <a href="#SpaceXFalcon9">(SpaceX, n.d.-a)</a>. As illustrated in Figure 1, the recovery process involves several stages that allow the booster to return safely to Earth.
+        </p>
+
+
+        <!-- Figure 1 -->
+
+        <img src="Figure1.png" alt="Falcon 9 first-stage recovery process" width="800" style="max-width:100%; height:auto;">
+
+        <p>
+            <i>Figure 1: Falcon 9 first-stage recovery process <a href="#SpaceX2025">(SpaceX, 2025)</a>.</i>
+        </p>
+
+
+        <p>
+            A fundamental engineering principle used during its recovery is retropropulsion. This involves generating thrust in the opposite direction to the motion of the rocket to reduce its velocity <a href="#Marwege2024">(Marwege and Gülhan, 2024)</a>. This can be explained using Newton's second law of motion, F = ma, as the upward resultant force causes the rocket to decelerate during its descent. As the booster approaches the landing surface, its engines reduce its downward velocity, during which four landing legs are deployed to provide stability during landing <a href="#SpaceXFalcon9">(SpaceX, n.d.-a)</a>. These systems allow the first stage to be recovered and prepared for future missions without sustaining damage that would prevent its reuse.
+        </p>
+
+    </div>
+
+
+    <!-- Falcon 9 Case Study -->
+
+    <div id="Falcon9_InText">
+
+        <h3 id="Falcon9">Falcon 9 Case Study</h3>
+
+        <p>
+            The development of Falcon 9 by SpaceX shows a significant advancement in reusable rocket technology. On 21 December 2015, SpaceX successfully recovered the first stage of Falcon 9 during a mission that delivered 11 communication satellites into orbit. Following this achievement, on 30 March 2017, SpaceX launched a previously flown booster, demonstrating that an orbital-class rocket stage could be reused for future missions <a href="#SpaceXMission">(SpaceX, n.d.-b)</a>.
+        </p>
+
+        <p>
+            Falcon 9 operates using partial reusability, meaning that the first stage can be recovered while the second stage is expendable, unlike fully reusable rockets. <a href="#Gulhan2022">Gülhan, Marwege and Vos (2022)</a> identify partial reusability as a key factor in the success of Falcon 9. These achievements show the feasibility of reusable rocket technology within the commercial space industry, providing opportunities to reduce manufacturing requirements and the overall cost of spaceflight.
+        </p>
+
+    </div>
+
+
+    <!-- Economic Benefits -->
+
+    <div id="EconomicBenefits_InText">
+
+        <h3 id="EconomicBenefits">Economic Benefits</h3>
+
+        <p>
+            A significant economic advantage of reusable rockets is the reduction of manufacturing costs. By recovering and reusing expensive components in the rocket, such as engines and first-stage structures, manufacturers are able to reduce the number of new components required for subsequent missions. This allows initial manufacturing costs to be distributed across multiple launches, potentially reducing the average cost per mission <a href="#Kang2025">(Kang et al., 2025)</a>.
+        </p>
+
+        <p>
+            Another important factor that influences the economic efficiency of reusable rockets is launch frequency. Research conducted by <a href="#Wilken2025">Wilken, Herberhold and Sippel (2025)</a> suggests that the economic benefits of reusable launch vehicles depend on market demand, the number of times a booster can be reused and the maintenance required between missions. Although reusability adds extra recovery and refurbishment costs, these can be outweighed by the savings in manufacturing. Furthermore, the reduction in the cost of launching satellites could make space more accessible to smaller companies and research organisations. Therefore, frequent launches and efficient refurbishment processes are crucial factors in maximising the economic benefits of reusable rocket technology.
+        </p>
+
+    </div>
+
+
+    <!-- Engineering Challenges -->
+
+    <div id="Challenges_InText">
+
+        <h3 id="Challenges">Engineering Challenges</h3>
+
+        <p>
+            Although reusable rockets offer several economic benefits, there are also engineering challenges associated with their recovery. One of the main challenges is the high temperatures and aerodynamic forces that the rocket experiences when returning to Earth. During re-entry, the booster needs to reduce its velocity to limit the heat and pressure acting on it <a href="#Marwege2024">(Marwege and Gülhan, 2024)</a>. Repeated exposure to these conditions can also cause wear and damage to the components, meaning that maintenance and inspections are vital for future missions.
+        </p>
+
+        <p>
+            Another challenge associated with reusable rockets is the additional fuel required for recovery and landing of the first stage. Unlike expendable rockets, a portion of the propellant must be reserved for the return of the first stage. This reduces the payload capacity of the rocket, which is the maximum mass it can carry into space. In a study conducted by <a href="#Kang2025">Kang et al. (2025)</a>, a reduction in payload capacity of approximately 30% was assumed to account for the propellant used for recovery. Therefore, a balance must be found between the economic benefits of reusability and maintaining the performance and reliability of the rocket.
+        </p>
+
+    </div>
+
+
+    <!-- Conclusion -->
+
+    <div id="Conclusion_InText">
+
+        <h3 id="Conclusion">Conclusion</h3>
+
+        <p>
+            In conclusion, reusable rocket technology has the potential to significantly reduce the cost of spaceflight by allowing expensive components to be recovered and reused in future missions. The success of SpaceX's Falcon 9 has demonstrated the effectiveness of reusable rockets within the space industry. However, engineering challenges such as high temperatures during re-entry, reduced payload capacity and maintenance requirements must be considered. The economic success of reusable rockets depends on finding a balance between reducing manufacturing costs and maintaining the reliability and performance of the rocket.
+        </p>
+
+    </div>
+
+
+    <!-- References -->
+
+    <hr>
+
+    <h3 id="References">References</h3>
+
+    <p id="Gulhan2022">
+        Gülhan, A., Marwege, A. and Vos, J. (2022) 'Retro propulsion assisted landing technologies: the RETALT project', <i>CEAS Space Journal</i>, 14. Available at:
+        <a href="https://doi.org/10.1007/s12567-022-00460-1">https://doi.org/10.1007/s12567-022-00460-1</a>.
+    </p>
+
+    <p id="Kang2025">
+        Kang, S.Y., Jo, M.S., Choi, J.Y. and Yang, S.S. (2025) 'Cost effectiveness of reusable launch vehicles depending on the payload capacity', <i>Aerospace</i>, 12(5), article 364. Available at:
+        <a href="https://doi.org/10.3390/aerospace12050364">https://doi.org/10.3390/aerospace12050364</a>.
+    </p>
+
+    <p id="Marwege2024">
+        Marwege, A. and Gülhan, A. (2024) 'Aerodynamic characteristics of the retro propulsion landing burn of vertically landing launchers', <i>Experiments in Fluids</i>, 65. Available at:
+        <a href="https://doi.org/10.1007/s00348-024-03851-8">https://doi.org/10.1007/s00348-024-03851-8</a>.
+    </p>
+
+    <p id="SpaceX2025">
+        SpaceX (2025) <i>Falcon Payload User's Guide</i>. Available at:
+        <a href="https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf">https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf</a>
+        (Accessed: 10 December 2026).
+    </p>
+
+    <p id="SpaceXFalcon9">
+        SpaceX (n.d.-a) <i>Falcon 9</i>. Available at:
+        <a href="https://www.spacex.com/vehicles/falcon-9/">https://www.spacex.com/vehicles/falcon-9/</a>
+        (Accessed: 10 December 2026).
+    </p>
+
+    <p id="SpaceXMission">
+        SpaceX (n.d.-b) <i>Mission</i>. Available at:
+        <a href="https://www.spacex.com/mission/">https://www.spacex.com/mission/</a>
+        (Accessed: 10 December 2026).
+    </p>
+
+    <p id="Wilken2025">
+        Wilken, J., Herberhold, M. and Sippel, M. (2025) 'Options for future European reusable booster stages: evaluation and comparison of VTHL and VTVL costs', <i>CEAS Space Journal</i>, 17, pp. 177-198. Available at:
+        <a href="https://doi.org/10.1007/s12567-024-00577-5">https://doi.org/10.1007/s12567-024-00577-5</a>.
+    </p>
+
+
+    <!-- Presentation -->
+
+    <hr>
+
+    <h3 id="Presentation">Presentation</h3>
+
+    <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
+    </video>
+
+    <hr>
+
+
+    <!-- Adding last update -->
+
+    <div id="last-updated">Loading last update time...</div>
+
+    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+        Verify Last Modified Time
+    </button>
+
+    <script>
+
+        async function getLastUpdatedTime() {
+
+            const username = 'fepsfy6979488';
+            const repo = 'FY6979488';
+
+            const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+            try {
+
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+                }
+
+                const commits = await response.json();
+
+                if (commits && commits.length > 0) {
+
+                    const lastCommitDate = new Date(commits[0].commit.committer.date);
+
+                    document.getElementById('last-updated').innerText =
+                        `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+
+                    return true;
+
+                } else {
+
+                    document.getElementById('last-updated').innerText =
+                        'No commits found in the repository.';
+
+                    return false;
+                }
+
+            } catch (error) {
+
+                console.error('Error fetching the last updated time:', error);
+
+                document.getElementById('last-updated').innerText =
+                    'Error fetching update time. Please check the repository details.';
+
+                return false;
+            }
+        }
+
+
+        // Function to verify the last update time
+
+        async function verifyLastUpdatedTime() {
+
+            document.getElementById('last-updated').innerText = 'Verifying...';
+
+            const verified = await getLastUpdatedTime();
+
+            if (verified) {
+                alert("Last modified time has been successfully verified from GitHub API.");
+            } else {
+                alert("Unable to verify last modified time.");
+            }
+        }
+
+
+        // Initial load
+
+        window.addEventListener('load', getLastUpdatedTime);
+
+    </script>
+
+
+    <!-- Word count function -->
+
+    <p id="totalWordCount"></p>
+
+    <hr>
+
+    <script>
+
+        // Function to calculate word count for a specified section
+
+        function displayWordCount(sectionId) {
+
+            const text = document.getElementById(sectionId).innerText;
+
+            const wordArray = text.trim().split(/\s+/);
+
+            const wordCount = wordArray.length;
+
+            return wordCount;
+        }
+
+
+        // Function to calculate total word count
+
+        function displayTotalWordCount() {
+
+            const IntroductionCount = displayWordCount("Introduction_InText");
+
+            const TechnologyCount = displayWordCount("Technology_InText");
+
+            const Falcon9Count = displayWordCount("Falcon9_InText");
+
+            const EconomicBenefitsCount = displayWordCount("EconomicBenefits_InText");
+
+            const ChallengesCount = displayWordCount("Challenges_InText");
+
+            const ConclusionCount = displayWordCount("Conclusion_InText");
+
+
+            // Calculate the sum of all selected sections
+
+            const totalWordCount = IntroductionCount + TechnologyCount + Falcon9Count + EconomicBenefitsCount + ChallengesCount + ConclusionCount;
+
+
+            // Display the total word count
+
+            document.getElementById("totalWordCount").innerText =
+                `Total word count: ${totalWordCount}`;
+        }
+
+
+        // Display total word count when the page loads
+
+        window.addEventListener('load', displayTotalWordCount);
+
+    </script>
+
+</body>
+
+</html>
